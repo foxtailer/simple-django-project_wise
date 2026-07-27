@@ -21,9 +21,10 @@
 
     <title>{{ page_title }}</title>
 </head>
-  <body>
+
+<body>
     {% include "includes/exit.html" %}
-    
+
     <div class="wrapper">
       <header class="header">
         <div class="container">
@@ -32,13 +33,13 @@
           </ul>
         </div>
       </header>
-  
+
       <main class="main">
         <div class="container">
           {% block content %}{% endblock %}
         </div>
       </main>
-  
+
       <footer class="footer">
         <div class="container">
           <ul class="bottom-menu">
@@ -50,5 +51,5 @@
 
     {% block load_jq %}{% endblock %}
     {% block load_js %}{% endblock %}
-  </body>
+</body>
 </html>

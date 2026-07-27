@@ -116,12 +116,14 @@
         var close = document.querySelector(".modal-close")
 
         {% if not user.id %}
-            var my = document.querySelector("#my-wise")
+            var offElements = document.querySelectorAll(".off")
 
-            my.addEventListener("click", function(evt){
-            if (!popup.classList.contains("modal-show")) {
-                popup.classList.add("modal-show");
-            }
+            offElements.forEach(function(el){
+                el.addEventListener("click", function(evt){
+                    if (!popup.classList.contains("modal-show")) {
+                        popup.classList.add("modal-show");
+                    }
+                });
             });
         {% endif %}
 

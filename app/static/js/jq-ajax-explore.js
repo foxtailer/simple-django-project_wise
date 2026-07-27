@@ -21,15 +21,15 @@ $(document).ready(function () {
             data: {
                 wisdom_id: wisdom_id,
             },
-        
+
             success: function (data) {
                 $container.html(data.wisdom);
 
                 $container.attr("data-wisdom-id", data.wisdom_id);
-                $container.removeData("wisdom-id"); 
-                
+                $container.removeData("wisdom-id");
+
                 const post = JSON.parse(data.post)
-                
+
                 if (userId) {
                     // Bookmark button
                     document.getElementById("like_btn").setAttribute("data-like", data.is_accepted);
@@ -86,10 +86,10 @@ $(document).ready(function () {
 
         var wisdom_id = $("#wisdom").data("wisdom-id");
         var button = $(this);
-        var is_accepted = button.data("like"); 
+        var is_accepted = button.data("like");
 
-        $(this).toggleClass("used"); 
-        
+        $(this).toggleClass("used");
+
         $.ajax({
             type: "PATCH",
             url: "",
@@ -99,10 +99,10 @@ $(document).ready(function () {
                 post_id: wisdom_id,
                 is_accepted: is_accepted,
             }),
-        
+
             success: function (data) {
                 console.log(data)
-                button.removeData("like"); 
+                button.removeData("like");
                 button.attr("data-like", data.is_accepted);
             },
 
@@ -113,12 +113,8 @@ $(document).ready(function () {
     });
 
 
-    $(document).on("click", "#report_btn", function (e) {
+    $(document).on("click", "#report_btn.active", function (e) {
         e.preventDefault();
-
-        if (!$(this).hasClass("active")) {
-            return;
-        }
 
         var wisdom_id = $("#wisdom").data("wisdom-id");
 
@@ -130,7 +126,7 @@ $(document).ready(function () {
                 user_id: userId,
                 post_id: wisdom_id,
             }),
-        
+
             success: function (data) {
                 document.getElementById("report_btn").setAttribute("class", "control-element " + "off " + "used");
             },
