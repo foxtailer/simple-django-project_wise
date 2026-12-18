@@ -35,4 +35,11 @@ jobs:
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
 
       - name: Trigger Render Deploy
-        run: curl -s "${{ secrets.RENDER_DEPLOY_HOOK }}"
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "::error::Missing RENDER_DEPLOY_HOOK. Add the Render deploy hook URL in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          curl --fail --show-error --silent "$RENDER_DEPLOY_HOOK"
