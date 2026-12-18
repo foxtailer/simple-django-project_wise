@@ -7,15 +7,13 @@ ENV PYTHONUNBUFFERED=1
 RUN pip install --upgrade pip
 
 COPY requirements.txt .
-
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-COPY entrypoint.sh .
-
-RUN chmod +x entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
 
 ENTRYPOINT ["sh", "/app/entrypoint.sh"]
 
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+# Запуск Gunicorn на порту от Render ($PORT)
+CMD ["sh", "-c", "gunicorn wise.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
